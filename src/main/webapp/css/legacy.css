@@ -1,0 +1,460 @@
+/* ============================================================================
+   LIPAS - Legacy Insurance Policy Administration System (2002-2005 Style)
+   Fixed-width 1024px desktop enterprise layout, square corners, dense tables
+   ============================================================================ */
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #E7E9EC;
+    color: #222222;
+    font-family: Arial, Verdana, Tahoma, sans-serif;
+    font-size: 12px;
+    line-height: 1.35;
+}
+
+a {
+    color: #1B4A7B;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Outer Shell */
+#pageShell {
+    width: 1024px;
+    margin: 8px auto;
+    background-color: #FFFFFF;
+    border: 1px solid #AEB8C3;
+}
+
+/* Top Banner */
+#topHeader {
+    background-color: #243B5A;
+    color: #FFFFFF;
+    padding: 8px 12px;
+    border-bottom: 2px solid #16273D;
+}
+
+#topHeader table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#topHeader .companyTitle {
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 0.4px;
+}
+
+#topHeader .systemSubtitle {
+    font-size: 11px;
+    color: #D5DEE8;
+}
+
+#topHeader .userMeta {
+    text-align: right;
+    font-size: 11px;
+    color: #E7E9EC;
+}
+
+/* Horizontal Utility Bar */
+#utilityBar {
+    background-color: #456A91;
+    color: #FFFFFF;
+    padding: 4px 12px;
+    font-size: 11px;
+    border-bottom: 1px solid #AEB8C3;
+}
+
+#utilityBar a {
+    color: #FFFFFF;
+    font-weight: bold;
+    margin-right: 14px;
+}
+
+#utilityBar .rightInfo {
+    float: right;
+    color: #E7E9EC;
+}
+
+/* Main Two-Column Layout Table */
+#layoutTable {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+#leftNavCell {
+    width: 205px;
+    vertical-align: top;
+    background-color: #F3F5F7;
+    border-right: 1px solid #AEB8C3;
+    padding: 6px;
+}
+
+#mainContentCell {
+    vertical-align: top;
+    padding: 10px 14px;
+    background-color: #FFFFFF;
+}
+
+/* Left Navigation Modules */
+.navGroup {
+    border: 1px solid #AEB8C3;
+    background-color: #FFFFFF;
+    margin-bottom: 6px;
+}
+
+.navGroupHeader {
+    background-color: #D5DEE8;
+    color: #243B5A;
+    font-weight: bold;
+    font-size: 11px;
+    padding: 4px 6px;
+    border-bottom: 1px solid #AEB8C3;
+    text-transform: uppercase;
+}
+
+.navGroup ul {
+    list-style: none;
+    margin: 0;
+    padding: 3px 0;
+}
+
+.navGroup li {
+    padding: 2px 8px;
+    font-size: 11px;
+}
+
+.navGroup li a {
+    display: block;
+    color: #222222;
+}
+
+.navGroup li a:hover {
+    color: #243B5A;
+    font-weight: bold;
+}
+
+/* Breadcrumb & Page Heading */
+.breadcrumb {
+    font-size: 11px;
+    color: #555555;
+    padding-bottom: 4px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #D5DEE8;
+}
+
+h1.pageTitle {
+    font-size: 15px;
+    color: #243B5A;
+    margin: 0 0 4px 0;
+    padding-bottom: 3px;
+    border-bottom: 2px solid #456A91;
+}
+
+.instructionText {
+    font-size: 11px;
+    color: #444444;
+    margin: 4px 0 10px 0;
+}
+
+/* Fieldsets & Forms */
+fieldset {
+    border: 1px solid #AEB8C3;
+    padding: 8px 10px;
+    margin: 0 0 10px 0;
+    background-color: #FAFBFD;
+}
+
+legend {
+    font-weight: bold;
+    font-size: 11px;
+    color: #243B5A;
+    background-color: #D5DEE8;
+    border: 1px solid #AEB8C3;
+    padding: 2px 6px;
+}
+
+table.formTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table.formTable td {
+    padding: 3px 5px;
+    vertical-align: top;
+    font-size: 12px;
+}
+
+table.formTable td.labelCell {
+    width: 19%;
+    font-weight: bold;
+    color: #243B5A;
+    text-align: right;
+    white-space: nowrap;
+}
+
+table.formTable td.fieldCell {
+    width: 31%;
+}
+
+.reqMark {
+    color: #A00000;
+    font-weight: bold;
+}
+
+.legendNote {
+    font-size: 11px;
+    color: #555555;
+    margin-bottom: 6px;
+}
+
+input[type="text"],
+input[type="password"],
+select,
+textarea {
+    font-family: Arial, Verdana, Tahoma, sans-serif;
+    font-size: 12px;
+    color: #222222;
+    border: 1px solid #AEB8C3;
+    background-color: #FFFFFF;
+    padding: 2px 4px;
+}
+
+input[type="text"],
+input[type="password"],
+select {
+    width: 195px;
+}
+
+textarea {
+    width: 96%;
+}
+
+input.shortInput {
+    width: 90px;
+}
+
+.btn,
+input[type="submit"],
+input[type="button"],
+input[type="reset"],
+button {
+    font-family: Arial, Verdana, Tahoma, sans-serif;
+    font-size: 11px;
+    font-weight: bold;
+    color: #FFFFFF;
+    background-color: #456A91;
+    border: 1px solid #243B5A;
+    padding: 3px 10px;
+    cursor: pointer;
+    margin-right: 4px;
+}
+
+.btnSecondary,
+input.btnSecondary {
+    background-color: #E7E9EC;
+    color: #222222;
+    border: 1px solid #AEB8C3;
+}
+
+.btnDanger,
+input.btnDanger {
+    background-color: #A00000;
+    color: #FFFFFF;
+    border: 1px solid #660000;
+}
+
+.buttonBar {
+    margin: 8px 0;
+    padding: 6px 0;
+    border-top: 1px solid #D5DEE8;
+}
+
+/* Dense Data Tables */
+table.dataTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6px 0 10px 0;
+    font-size: 11px;
+}
+
+table.dataTable th {
+    background-color: #D5DEE8;
+    color: #243B5A;
+    font-weight: bold;
+    text-align: left;
+    padding: 4px 6px;
+    border: 1px solid #AEB8C3;
+}
+
+table.dataTable td {
+    padding: 4px 6px;
+    border: 1px solid #AEB8C3;
+    vertical-align: top;
+}
+
+table.dataTable tr:nth-child(even) td {
+    background-color: #F3F5F7;
+}
+
+table.dataTable td.num,
+table.dataTable th.num {
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* Summary / Metric Strips */
+table.summaryStrip {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 10px;
+}
+
+table.summaryStrip td {
+    border: 1px solid #AEB8C3;
+    background-color: #F3F5F7;
+    padding: 6px 8px;
+    width: 25%;
+}
+
+table.summaryStrip .metricLabel {
+    font-size: 11px;
+    color: #456A91;
+    font-weight: bold;
+}
+
+table.summaryStrip .metricVal {
+    font-size: 15px;
+    color: #243B5A;
+    font-weight: bold;
+    margin-top: 2px;
+}
+
+/* Simple Tabs */
+.tabBar {
+    border-bottom: 2px solid #456A91;
+    margin: 8px 0;
+    padding: 0;
+}
+
+.tabBar a {
+    display: inline-block;
+    padding: 4px 10px;
+    margin-right: 2px;
+    background-color: #E7E9EC;
+    border: 1px solid #AEB8C3;
+    border-bottom: none;
+    color: #243B5A;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.tabBar a.activeTab {
+    background-color: #456A91;
+    color: #FFFFFF;
+    border-color: #243B5A;
+}
+
+/* Messages */
+.errorBox {
+    border: 1px solid #A00000;
+    background-color: #FFF2F2;
+    color: #A00000;
+    padding: 6px 10px;
+    margin-bottom: 8px;
+    font-size: 12px;
+}
+
+.errorBox ul {
+    margin: 4px 0 0 18px;
+    padding: 0;
+}
+
+.successBox {
+    border: 1px solid #27632A;
+    background-color: #EFF8EF;
+    color: #27632A;
+    padding: 6px 10px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.infoBox {
+    border: 1px solid #456A91;
+    background-color: #F3F5F7;
+    color: #243B5A;
+    padding: 6px 10px;
+    margin-bottom: 8px;
+    font-size: 11px;
+}
+
+.badgeStatus {
+    display: inline-block;
+    padding: 1px 5px;
+    border: 1px solid #AEB8C3;
+    background-color: #F3F5F7;
+    font-weight: bold;
+    font-size: 10px;
+}
+
+.paginationBar {
+    font-size: 11px;
+    margin: 6px 0;
+    text-align: right;
+}
+
+/* Bottom Status Line */
+#statusFooter {
+    background-color: #D5DEE8;
+    border-top: 1px solid #AEB8C3;
+    padding: 4px 12px;
+    font-size: 11px;
+    color: #243B5A;
+}
+
+#statusFooter .rightText {
+    float: right;
+}
+
+/* Login Page */
+#loginBox {
+    width: 440px;
+    margin: 40px auto;
+    border: 1px solid #AEB8C3;
+    background-color: #FFFFFF;
+}
+
+#loginBoxHeader {
+    background-color: #243B5A;
+    color: #FFFFFF;
+    padding: 10px 12px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+/* Print View */
+@media print {
+    body {
+        background-color: #FFFFFF;
+    }
+    #pageShell {
+        width: 100%;
+        border: none;
+        margin: 0;
+    }
+    #utilityBar,
+    #leftNavCell,
+    .noPrint,
+    .buttonBar {
+        display: none !important;
+    }
+    #mainContentCell {
+        padding: 0;
+    }
+}

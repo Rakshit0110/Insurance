@@ -1,0 +1,16 @@
+            </td>
+        </tr>
+    </table>
+    <div id="statusFooter">
+        <span>
+            <strong>Branch:</strong> <c:out value="${sessionScope.LIPAS_USER_SESSION.branchCode}"/> - <c:out value="${sessionScope.LIPAS_USER_SESSION.branchName}"/>
+            | <strong>User:</strong> <c:out value="${sessionScope.LIPAS_USER_SESSION.username}"/> (<c:out value="${sessionScope.LIPAS_USER_SESSION.roleCodeString}"/>)
+        </span>
+        <span class="rightText">
+            <strong>Business Date:</strong> <c:out value="${sessionScope.LIPAS_USER_SESSION.businessDate}"/>
+            | LIPAS v1.0 (Training/Reconstruction Build)
+        </span>
+    </div>
+</div>
+</body>
+</html>

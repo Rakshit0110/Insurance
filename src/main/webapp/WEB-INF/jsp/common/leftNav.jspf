@@ -1,0 +1,132 @@
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<c:set var="uRole" value="${sessionScope.LIPAS_USER_SESSION.roleCodeString}" />
+
+<div class="navGroup">
+    <div class="navGroupHeader">Workspace</div>
+    <ul>
+        <li><a href="${pageContext.request.contextPath}/home.do">Home Dashboard</a></li>
+        <li><a href="${pageContext.request.contextPath}/workQueue.do">My Work Queue</a></li>
+    </ul>
+</div>
+
+<div class="navGroup">
+    <div class="navGroupHeader">Customer</div>
+    <ul>
+        <li><a href="${pageContext.request.contextPath}/customerSearch.do">Search Customer</a></li>
+        <c:if test="${uRole == 'BRANCH_CLERK' || uRole == 'AGENT_DESK' || uRole == 'SERVICING_OFFICER' || uRole == 'BRANCH_MANAGER' || uRole == 'SYS_ADMIN'}">
+            <li><a href="${pageContext.request.contextPath}/customerRegistration.do">Register Customer</a></li>
+        </c:if>
+    </ul>
+</div>
+
+<div class="navGroup">
+    <div class="navGroupHeader">Proposal &amp; Underwriting</div>
+    <ul>
+        <c:if test="${uRole == 'BRANCH_CLERK' || uRole == 'AGENT_DESK' || uRole == 'BRANCH_MANAGER' || uRole == 'SYS_ADMIN'}">
+            <li><a href="${pageContext.request.contextPath}/proposalEntry.do">New Proposal</a></li>
+        </c:if>
+        <li><a href="${pageContext.request.contextPath}/proposalSearch.do">Proposal Search</a></li>
+        <c:if test="${uRole == 'UNDERWRITER' || uRole == 'BRANCH_MANAGER' || uRole == 'SYS_ADMIN'}">
+            <li><a href="${pageContext.request.contextPath}/underwritingQueue.do">Underwriting Queue</a></li>
+        </c:if>
+    </ul>
+</div>
+
+<div class="navGroup">
+    <div class="navGroupHeader">Policy</div>
+    <ul>
+        <c:if test="${uRole == 'BRANCH_CLERK' || uRole == 'UNDERWRITER' || uRole == 'SERVICING_OFFICER' || uRole == 'BRANCH_MANAGER' || uRole == 'SYS_ADMIN'}">
+            <li><a href="${pageContext.request.contextPath}/policyIssue.do">Issue Policy</a></li>
+        </c:if>
+        <li><a href="${pageContext.request.contextPath}/policySearch.do">Search Policy</a></li>
+        <li><a href="${pageContext.request.contextPath}/policyDetails.do">Policy Details</a></li>
+    </ul>
+</div>
+
+<div class="navGroup">
+    <div class="navGroupHeader">Premium</div>
+    <ul>
+        <li><a href="${pageContext.request.contextPath}/premiumQuote.do">Premium Quote</a></li>
+        <li><a href="${pageContext.request.contextPath}/premiumDueSearch.do">Due Premium Search</a></li>
+        <c:if test="${uRole == 'CASHIER' || uRole == 'BRANCH_MANAGER' || uRole == 'SYS_ADMIN'}">
+            <li><a href="${pageContext.request.contextPath}/premiumCollection.do">Collect Premium</a></li>
+        </c:if>
+        <li><a href="${pageContext.request.contextPath}/premiumHistory.do">Premium History</a></li>
+    </ul>
+</div>
+
+<div class="navGroup">
+    <div class="navGroupHeader">Policy Servicing</div>
+    <ul>
+        <li><a href="${pageContext.request.contextPath}/lapseWorklist.do">Lapse Worklist</a></li>
+        <li><a href="${pageContext.request.contextPath}/revivalApplication.do">Revival</a></li>
+        <c:if test="${uRole == 'BRANCH_MANAGER' || uRole == 'UNDERWRITER' || uRole == 'SYS_ADMIN'}">
+            <li><a href="${pageContext.request.contextPath}/revivalApproval.do">Revival Approval</a></li>
+        </c:if>
+        <c:if test="${uRole == 'SERVICING_OFFICER' || uRole == 'BRANCH_MANAGER' || uRole == 'SYS_ADMIN'}">
+            <li><a href="${pageContext.request.contextPath}/addressNomineeChange.do">Address / Nominee Change</a></li>
+        </c:if>
+    </ul>
+</div>
+
+<div class="navGroup">
+    <div class="navGroupHeader">Benefits</div>
+    <ul>
+        <li><a href="${pageContext.request.contextPath}/policyBonusStatement.do">Policy Bonus Statement</a></li>
+        <c:if test="${uRole == 'SYS_ADMIN' || uRole == 'BRANCH_MANAGER'}">
+            <li><a href="${pageContext.request.contextPath}/bonusDeclaration.do">Bonus Declaration</a></li>
+            <li><a href="${pageContext.request.contextPath}/bonusAllocationBatch.do">Bonus Allocation Batch</a></li>
+        </c:if>
+        <c:if test="${uRole == 'SERVICING_OFFICER' || uRole == 'BRANCH_MANAGER' || uRole == 'SYS_ADMIN'}">
+            <li><a href="${pageContext.request.contextPath}/surrenderRequest.do">Surrender</a></li>
+        </c:if>
+        <li><a href="${pageContext.request.contextPath}/maturityDueList.do">Maturity</a></li>
+    </ul>
+</div>
+
+<div class="navGroup">
+    <div class="navGroupHeader">Claims</div>
+    <ul>
+        <li><a href="${pageContext.request.contextPath}/deathClaimIntimation.do">Death Intimation</a></li>
+        <li><a href="${pageContext.request.contextPath}/deathClaimSearch.do">Claims Worklist</a></li>
+    </ul>
+</div>
+
+<c:if test="${uRole == 'BRANCH_MANAGER' || uRole == 'CASHIER' || uRole == 'SERVICING_OFFICER' || uRole == 'CLAIMS_OFFICER' || uRole == 'UNDERWRITER' || uRole == 'SYS_ADMIN'}">
+<div class="navGroup">
+    <div class="navGroupHeader">Reports</div>
+    <ul>
+        <li><a href="${pageContext.request.contextPath}/dailyPremiumCollectionReport.do">Daily Collection</a></li>
+        <li><a href="${pageContext.request.contextPath}/premiumArrearsReport.do">Premium Arrears</a></li>
+        <li><a href="${pageContext.request.contextPath}/lapsedPoliciesReport.do">Lapsed Policies</a></li>
+        <li><a href="${pageContext.request.contextPath}/revivalReport.do">Revival Report</a></li>
+        <li><a href="${pageContext.request.contextPath}/maturityDueReport.do">Maturity Due</a></li>
+        <li><a href="${pageContext.request.contextPath}/claimsPendingReport.do">Claims Pending</a></li>
+        <li><a href="${pageContext.request.contextPath}/surrenderReport.do">Surrender Report</a></li>
+        <li><a href="${pageContext.request.contextPath}/policyPortfolioReport.do">Policy Portfolio</a></li>
+        <li><a href="${pageContext.request.contextPath}/branchProductionReport.do">Branch Production</a></li>
+        <c:if test="${uRole == 'BRANCH_MANAGER' || uRole == 'SYS_ADMIN'}">
+            <li><a href="${pageContext.request.contextPath}/userAuditReport.do">User Audit Report</a></li>
+        </c:if>
+    </ul>
+</div>
+</c:if>
+
+<c:if test="${uRole == 'SYS_ADMIN' || uRole == 'BRANCH_MANAGER'}">
+<div class="navGroup">
+    <div class="navGroupHeader">Administration</div>
+    <ul>
+        <c:if test="${uRole == 'SYS_ADMIN'}">
+            <li><a href="${pageContext.request.contextPath}/userMaintenance.do">Users</a></li>
+            <li><a href="${pageContext.request.contextPath}/roleMaintenance.do">Roles</a></li>
+            <li><a href="${pageContext.request.contextPath}/branchMaintenance.do">Branches</a></li>
+            <li><a href="${pageContext.request.contextPath}/productMaintenance.do">Products</a></li>
+            <li><a href="${pageContext.request.contextPath}/premiumRateMaintenance.do">Premium Rates</a></li>
+            <li><a href="${pageContext.request.contextPath}/bonusRateMaintenance.do">Bonus Rates</a></li>
+            <li><a href="${pageContext.request.contextPath}/businessParameterMaintenance.do">Business Parameters</a></li>
+        </c:if>
+        <li><a href="${pageContext.request.contextPath}/auditLog.do">Audit Log</a></li>
+        <li><a href="${pageContext.request.contextPath}/batchConsole.do">Batch Operations</a></li>
+    </ul>
+</div>
+</c:if>

@@ -1,0 +1,50 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib uri="http://struts.apache.org/tags-html" prefix="html" %>
+<%@ taglib uri="http://struts.apache.org/tags-bean" prefix="bean" %>
+<%@ taglib uri="http://struts.apache.org/tags-logic" prefix="logic" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>BLAC LIPAS - Policy Administration System</title>
+    <link rel="stylesheet" type="text/css" href="${pageContext.request.contextPath}/css/legacy.css">
+    <script type="text/javascript" src="${pageContext.request.contextPath}/js/legacy.js"></script>
+</head>
+<body>
+<div id="pageShell">
+    <div id="topHeader">
+        <table>
+            <tr>
+                <td>
+                    <div class="companyTitle">BHARAT LIFE ASSURANCE COMPANY (BLAC)</div>
+                    <div class="systemSubtitle">Legacy Insurance Policy Administration System (LIPAS) &mdash; Branch &amp; Back-Office Operations</div>
+                </td>
+                <td class="userMeta">
+                    <c:if test="${not empty sessionScope.LIPAS_USER_SESSION}">
+                        <strong>Employee:</strong> <c:out value="${sessionScope.LIPAS_USER_SESSION.fullName}"/>
+                        (<c:out value="${sessionScope.LIPAS_USER_SESSION.username}"/>)<br>
+                        <strong>Role:</strong> <c:out value="${sessionScope.LIPAS_USER_SESSION.roleName}"/>
+                        | <strong>Branch:</strong> <c:out value="${sessionScope.LIPAS_USER_SESSION.branchCode}"/>
+                    </c:if>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div id="utilityBar" class="noPrint">
+        <a href="${pageContext.request.contextPath}/home.do">Home</a>
+        <a href="${pageContext.request.contextPath}/workQueue.do">Work Queue</a>
+        <a href="${pageContext.request.contextPath}/changePassword.do">Change Password</a>
+        <a href="${pageContext.request.contextPath}/policySearch.do">Quick Policy Search</a>
+        <a href="${pageContext.request.contextPath}/logout.do" onclick="return confirmAction('Log out of LIPAS?');">Logout</a>
+        <span class="rightInfo">
+            Login: <c:out value="${sessionScope.LIPAS_USER_SESSION.formattedLoginTimestamp}"/>
+        </span>
+    </div>
+    <table id="layoutTable">
+        <tr>
+            <td id="leftNavCell" class="noPrint">
+                <%@ include file="/WEB-INF/jsp/common/leftNav.jspf" %>
+            </td>
+            <td id="mainContentCell">
+                <%@ include file="/WEB-INF/jsp/common/messages.jspf" %>

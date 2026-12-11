@@ -1,0 +1,12 @@
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<c:if test="${not empty proposal}">
+<div class="tabBar">
+    <a href="${pageContext.request.contextPath}/proposalSummary.do?proposalId=${proposal.proposalId}">Summary</a>
+    <a href="${pageContext.request.contextPath}/proposalPersonalDetails.do?proposalId=${proposal.proposalId}">Personal &amp; Income</a>
+    <a href="${pageContext.request.contextPath}/proposalLifeAssured.do?proposalId=${proposal.proposalId}">Life Assured</a>
+    <a href="${pageContext.request.contextPath}/proposalPlanDetails.do?proposalId=${proposal.proposalId}">Plan Details</a>
+    <a href="${pageContext.request.contextPath}/proposalHealthDetails.do?proposalId=${proposal.proposalId}">Health Declaration</a>
+    <a href="${pageContext.request.contextPath}/proposalNominee.do?proposalId=${proposal.proposalId}">Nominee</a>
+    <a href="${pageContext.request.contextPath}/proposalDocumentChecklist.do?proposalId=${proposal.proposalId}">Documents</a>
+</div>
+</c:if>

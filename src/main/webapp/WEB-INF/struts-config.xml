@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts-config PUBLIC
+        "-//Apache Software Foundation//DTD Struts Configuration 1.3//EN"
+        "http://struts.apache.org/dtds/struts-config_1_3.dtd">
+<struts-config>
+    <form-beans>
+        <form-bean name="loginForm" type="com.blac.lipas.form.LoginForm"/>
+        <form-bean name="changePasswordForm" type="com.blac.lipas.form.ChangePasswordForm"/>
+        <form-bean name="customerForm" type="com.blac.lipas.form.CustomerForm"/>
+        <form-bean name="proposalForm" type="com.blac.lipas.form.ProposalForm"/>
+        <form-bean name="policyForm" type="com.blac.lipas.form.PolicyForm"/>
+        <form-bean name="premiumForm" type="com.blac.lipas.form.PremiumForm"/>
+        <form-bean name="servicingForm" type="com.blac.lipas.form.ServicingForm"/>
+        <form-bean name="benefitsForm" type="com.blac.lipas.form.BenefitsForm"/>
+        <form-bean name="claimForm" type="com.blac.lipas.form.ClaimForm"/>
+        <form-bean name="reportForm" type="com.blac.lipas.form.ReportForm"/>
+        <form-bean name="adminForm" type="com.blac.lipas.form.AdminForm"/>
+    </form-beans>
+
+    <global-exceptions>
+        <exception key="error.system"
+                   type="java.lang.Exception"
+                   handler="com.blac.lipas.exception.LipasExceptionHandler"
+                   path="/WEB-INF/jsp/common/error.jsp"/>
+    </global-exceptions>
+
+    <global-forwards>
+        <forward name="login" path="/login.do" redirect="true"/>
+        <forward name="home" path="/home.do" redirect="true"/>
+        <forward name="error" path="/WEB-INF/jsp/common/error.jsp"/>
+    </global-forwards>
+
+    <action-mappings>
+        <!-- 5.1 Login & Home -->
+        <action path="/login" type="com.blac.lipas.action.LoginAction" name="loginForm" scope="request" validate="false">
+            <forward name="input" path="/login.jsp"/>
+            <forward name="home" path="/home.do" redirect="true"/>
+            <forward name="changePassword" path="/changePassword.do?forced=1" redirect="true"/>
+        </action>
+        <action path="/logout" type="com.blac.lipas.action.LogoutAction" validate="false">
+            <forward name="success" path="/login.do" redirect="true"/>
+        </action>
+        <action path="/home" type="com.blac.lipas.action.HomeAction" parameter="home" validate="false">
+            <forward name="home" path="/WEB-INF/jsp/home.jsp"/>
+        </action>
+        <action path="/workQueue" type="com.blac.lipas.action.HomeAction" parameter="workQueue" validate="false">
+            <forward name="workQueue" path="/WEB-INF/jsp/workQueue.jsp"/>
+        </action>
+        <action path="/changePassword" type="com.blac.lipas.action.ChangePasswordAction" name="changePasswordForm" scope="request" validate="false">
+            <forward name="input" path="/WEB-INF/jsp/changePassword.jsp"/>
+            <forward name="success" path="/WEB-INF/jsp/changePassword.jsp"/>
+        </action>
+
+        <!-- 5.2 Customer Maintenance -->
+        <action path="/customerSearch" type="com.blac.lipas.action.CustomerAction" name="customerForm" scope="request" parameter="search" validate="false">
+            <forward name="search" path="/WEB-INF/jsp/customer/customerSearch.jsp"/>
+        </action>
+        <action path="/customerRegistration" type="com.blac.lipas.action.CustomerAction" name="customerForm" scope="request" parameter="register" validate="false">
+            <forward name="register" path="/WEB-INF/jsp/customer/customerRegistration.jsp"/>
+            <forward name="details" path="/WEB-INF/jsp/customer/customerDetails.jsp"/>
+        </action>
+        <action path="/customerDetails" type="com.blac.lipas.action.CustomerAction" name="customerForm" scope="request" parameter="details" validate="false">
+            <forward name="details" path="/WEB-INF/jsp/customer/customerDetails.jsp"/>
+        </action>
+        <action path="/customerEdit" type="com.blac.lipas.action.CustomerAction" name="customerForm" scope="request" parameter="edit" validate="false">
+            <forward name="edit" path="/WEB-INF/jsp/customer/customerEdit.jsp"/>
+            <forward name="details" path="/WEB-INF/jsp/customer/customerDetails.jsp"/>
+        </action>
+        <action path="/customerAddress" type="com.blac.lipas.action.CustomerAction" name="customerForm" scope="request" parameter="address" validate="false">
+            <forward name="address" path="/WEB-INF/jsp/customer/customerAddress.jsp"/>
+        </action>
+
+        <!-- 5.3 Proposal & Underwriting -->
+        <action path="/proposalSearch" type="com.blac.lipas.action.ProposalAction" name="proposalForm" scope="request" parameter="search" validate="false">
+            <forward name="search" path="/WEB-INF/jsp/proposal/proposalSearch.jsp"/>
+        </action>
+        <action path="/proposalEntry" type="com.blac.lipas.action.ProposalAction" name="proposalForm" scope="request" parameter="entry" validate="false">
+            <forward name="entry" path="/WEB-INF/jsp/proposal/proposalEntry.jsp"/>
+            <forward name="summary" path="/WEB-INF/jsp/proposal/proposalSummary.jsp"/>
+        </action>
+        <action path="/proposalPersonalDetails" type="com.blac.lipas.action.ProposalAction" name="proposalForm" scope="request" parameter="personal" validate="false">
+            <forward name="personal" path="/WEB-INF/jsp/proposal/proposalPersonalDetails.jsp"/>
+            <forward name="summary" path="/WEB-INF/jsp/proposal/proposalSummary.jsp"/>
+        </action>
+        <action path="/proposalLifeAssured" type="com.blac.lipas.action.ProposalAction" name="proposalForm" scope="request" parameter="lifeAssured" validate="false">
+            <forward name="lifeAssured" path="/WEB-INF/jsp/proposal/proposalLifeAssured.jsp"/>
+            <forward name="summary" path="/WEB-INF/jsp/proposal/proposalSummary.jsp"/>
+        </action>
+        <action path="/proposalPlanDetails" type="com.blac.lipas.action.ProposalAction" name="proposalForm" scope="request" parameter="plan" validate="false">
+            <forward name="plan" path="/WEB-INF/jsp/proposal/proposalPlanDetails.jsp"/>
+            <forward name="summary" path="/WEB-INF/jsp/proposal/proposalSummary.jsp"/>
+        </action>
+        <action path="/proposalHealthDetails" type="com.blac.lipas.action.ProposalAction" name="proposalForm" scope="request" parameter="health" validate="false">
+            <forward name="health" path="/WEB-INF/jsp/proposal/proposalHealthDetails.jsp"/>
+            <forward name="summary" path="/WEB-INF/jsp/proposal/proposalSummary.jsp"/>
+        </action>
+        <action path="/proposalNominee" type="com.blac.lipas.action.ProposalAction" name="proposalForm" scope="request" parameter="nominee" validate="false">
+            <forward name="nominee" path="/WEB-INF/jsp/proposal/proposalNominee.jsp"/>
+            <forward name="summary" path="/WEB-INF/jsp/proposal/proposalSummary.jsp"/>
+        </action>
+        <action path="/proposalDocumentChecklist" type="com.blac.lipas.action.ProposalAction" name="proposalForm" scope="request" parameter="documents" validate="false">
+            <forward name="documents" path="/WEB-INF/jsp/proposal/proposalDocumentChecklist.jsp"/>
+        </action>
+        <action path="/proposalSummary" type="com.blac.lipas.action.ProposalAction" name="proposalForm" scope="request" parameter="summary" validate="false">
+            <forward name="summary" path="/WEB-INF/jsp/proposal/proposalSummary.jsp"/>
+        </action>
+        <action path="/underwritingQueue" type="com.blac.lipas.action.ProposalAction" name="proposalForm" scope="request" parameter="uwQueue" validate="false">
+            <forward name="uwQueue" path="/WEB-INF/jsp/proposal/underwritingQueue.jsp"/>
+        </action>
+        <action path="/underwritingReview" type="com.blac.lipas.action.ProposalAction" name="proposalForm" scope="request" parameter="uwReview" validate="false">
+            <forward name="uwReview" path="/WEB-INF/jsp/proposal/underwritingReview.jsp"/>
+        </action>
+        <action path="/underwritingDecision" type="com.blac.lipas.action.ProposalAction" name="proposalForm" scope="request" parameter="uwDecision" validate="false">
+            <forward name="uwDecision" path="/WEB-INF/jsp/proposal/underwritingDecision.jsp"/>
+            <forward name="uwReview" path="/WEB-INF/jsp/proposal/underwritingReview.jsp"/>
+        </action>
+
+        <!-- 5.4 Policy Issuance & Administration -->
+        <action path="/policyIssue" type="com.blac.lipas.action.PolicyAction" name="policyForm" scope="request" parameter="issue" validate="false">
+            <forward name="issue" path="/WEB-INF/jsp/policy/policyIssue.jsp"/>
+            <forward name="details" path="/WEB-INF/jsp/policy/policyDetails.jsp"/>
+        </action>
+        <action path="/policySearch" type="com.blac.lipas.action.PolicyAction" name="policyForm" scope="request" parameter="search" validate="false">
+            <forward name="search" path="/WEB-INF/jsp/policy/policySearch.jsp"/>
+        </action>
+        <action path="/policyDetails" type="com.blac.lipas.action.PolicyAction" name="policyForm" scope="request" parameter="details" validate="false">
+            <forward name="details" path="/WEB-INF/jsp/policy/policyDetails.jsp"/>
+            <forward name="search" path="/WEB-INF/jsp/policy/policySearch.jsp"/>
+        </action>
+        <action path="/policySchedule" type="com.blac.lipas.action.PolicyAction" name="policyForm" scope="request" parameter="schedule" validate="false">
+            <forward name="schedule" path="/WEB-INF/jsp/policy/policySchedule.jsp"/>
+        </action>
+        <action path="/policyStatusHistory" type="com.blac.lipas.action.PolicyAction" name="policyForm" scope="request" parameter="statusHistory" validate="false">
+            <forward name="statusHistory" path="/WEB-INF/jsp/policy/policyStatusHistory.jsp"/>
+        </action>
+        <action path="/policyDocumentPrint" type="com.blac.lipas.action.PolicyAction" name="policyForm" scope="request" parameter="printDoc" validate="false">
+            <forward name="printDoc" path="/WEB-INF/jsp/policy/policyDocumentPrint.jsp"/>
+        </action>
+
+        <!-- 5.5 Premium Calculation & Collection -->
+        <action path="/premiumQuote" type="com.blac.lipas.action.PremiumAction" name="premiumForm" scope="request" parameter="quote" validate="false">
+            <forward name="quote" path="/WEB-INF/jsp/premium/premiumQuote.jsp"/>
+        </action>
+        <action path="/premiumDueSearch" type="com.blac.lipas.action.PremiumAction" name="premiumForm" scope="request" parameter="dueSearch" validate="false">
+            <forward name="dueSearch" path="/WEB-INF/jsp/premium/premiumDueSearch.jsp"/>
+        </action>
+        <action path="/premiumCollection" type="com.blac.lipas.action.PremiumAction" name="premiumForm" scope="request" parameter="collect" validate="false">
+            <forward name="collect" path="/WEB-INF/jsp/premium/premiumCollection.jsp"/>
+            <forward name="receipt" path="/WEB-INF/jsp/premium/premiumReceipt.jsp"/>
+        </action>
+        <action path="/premiumReceipt" type="com.blac.lipas.action.PremiumAction" name="premiumForm" scope="request" parameter="receipt" validate="false">
+            <forward name="receipt" path="/WEB-INF/jsp/premium/premiumReceipt.jsp"/>
+        </action>
+        <action path="/premiumHistory" type="com.blac.lipas.action.PremiumAction" name="premiumForm" scope="request" parameter="history" validate="false">
+            <forward name="history" path="/WEB-INF/jsp/premium/premiumHistory.jsp"/>
+        </action>
+        <action path="/premiumReversal" type="com.blac.lipas.action.PremiumAction" name="premiumForm" scope="request" parameter="reverse" validate="false">
+            <forward name="reverse" path="/WEB-INF/jsp/premium/premiumReversal.jsp"/>
+        </action>
+
+        <!-- 5.6 Servicing, Lapse & Revival -->
+        <action path="/lapseWorklist" type="com.blac.lipas.action.ServicingAction" name="servicingForm" scope="request" parameter="lapseWorklist" validate="false">
+            <forward name="lapseWorklist" path="/WEB-INF/jsp/servicing/lapseWorklist.jsp"/>
+        </action>
+        <action path="/lapseDetails" type="com.blac.lipas.action.ServicingAction" name="servicingForm" scope="request" parameter="lapseDetails" validate="false">
+            <forward name="lapseDetails" path="/WEB-INF/jsp/servicing/lapseDetails.jsp"/>
+        </action>
+        <action path="/revivalApplication" type="com.blac.lipas.action.ServicingAction" name="servicingForm" scope="request" parameter="revivalApp" validate="false">
+            <forward name="revivalApp" path="/WEB-INF/jsp/servicing/revivalApplication.jsp"/>
+        </action>
+        <action path="/revivalCalculation" type="com.blac.lipas.action.ServicingAction" name="servicingForm" scope="request" parameter="revivalCalc" validate="false">
+            <forward name="revivalCalc" path="/WEB-INF/jsp/servicing/revivalCalculation.jsp"/>
+        </action>
+        <action path="/revivalApproval" type="com.blac.lipas.action.ServicingAction" name="servicingForm" scope="request" parameter="revivalApproval" validate="false">
+            <forward name="revivalApproval" path="/WEB-INF/jsp/servicing/revivalApproval.jsp"/>
+        </action>
+        <action path="/revivalReceipt" type="com.blac.lipas.action.ServicingAction" name="servicingForm" scope="request" parameter="revivalReceipt" validate="false">
+            <forward name="revivalReceipt" path="/WEB-INF/jsp/servicing/revivalReceipt.jsp"/>
+        </action>
+        <action path="/addressNomineeChange" type="com.blac.lipas.action.ServicingAction" name="policyForm" scope="request" parameter="addressNomineeChange" validate="false">
+            <forward name="addressNomineeChange" path="/WEB-INF/jsp/servicing/addressNomineeChange.jsp"/>
+        </action>
+
+        <!-- 5.7, 5.8, 5.9 Bonus, Surrender & Maturity -->
+        <action path="/bonusRateMaintenance" type="com.blac.lipas.action.BenefitsAction" name="benefitsForm" scope="request" parameter="bonusRate" validate="false">
+            <forward name="bonusRate" path="/WEB-INF/jsp/benefits/bonusRateMaintenance.jsp"/>
+        </action>
+        <action path="/bonusDeclaration" type="com.blac.lipas.action.BenefitsAction" name="benefitsForm" scope="request" parameter="bonusDeclaration" validate="false">
+            <forward name="bonusDeclaration" path="/WEB-INF/jsp/benefits/bonusDeclaration.jsp"/>
+        </action>
+        <action path="/bonusAllocationBatch" type="com.blac.lipas.action.BenefitsAction" name="benefitsForm" scope="request" parameter="bonusBatch" validate="false">
+            <forward name="bonusBatch" path="/WEB-INF/jsp/benefits/bonusAllocationBatch.jsp"/>
+        </action>
+        <action path="/policyBonusStatement" type="com.blac.lipas.action.BenefitsAction" name="benefitsForm" scope="request" parameter="bonusStatement" validate="false">
+            <forward name="bonusStatement" path="/WEB-INF/jsp/benefits/policyBonusStatement.jsp"/>
+        </action>
+
+        <action path="/surrenderRequest" type="com.blac.lipas.action.BenefitsAction" name="benefitsForm" scope="request" parameter="surrenderRequest" validate="false">
+            <forward name="surrenderRequest" path="/WEB-INF/jsp/benefits/surrenderRequest.jsp"/>
+            <forward name="surrenderQuotation" path="/WEB-INF/jsp/benefits/surrenderQuotation.jsp"/>
+            <forward name="surrenderEligibility" path="/WEB-INF/jsp/benefits/surrenderEligibility.jsp"/>
+        </action>
+        <action path="/surrenderEligibility" type="com.blac.lipas.action.BenefitsAction" name="benefitsForm" scope="request" parameter="surrenderEligibility" validate="false">
+            <forward name="surrenderEligibility" path="/WEB-INF/jsp/benefits/surrenderEligibility.jsp"/>
+            <forward name="surrenderQuotation" path="/WEB-INF/jsp/benefits/surrenderQuotation.jsp"/>
+        </action>
+        <action path="/surrenderQuotation" type="com.blac.lipas.action.BenefitsAction" name="benefitsForm" scope="request" parameter="surrenderQuotation" validate="false">
+            <forward name="surrenderQuotation" path="/WEB-INF/jsp/benefits/surrenderQuotation.jsp"/>
+        </action>
+        <action path="/surrenderApproval" type="com.blac.lipas.action.BenefitsAction" name="benefitsForm" scope="request" parameter="surrenderApproval" validate="false">
+            <forward name="surrenderApproval" path="/WEB-INF/jsp/benefits/surrenderApproval.jsp"/>
+        </action>
+        <action path="/surrenderSettlement" type="com.blac.lipas.action.BenefitsAction" name="benefitsForm" scope="request" parameter="surrenderSettlement" validate="false">
+            <forward name="surrenderSettlement" path="/WEB-INF/jsp/benefits/surrenderSettlement.jsp"/>
+            <forward name="surrenderReceipt" path="/WEB-INF/jsp/benefits/surrenderReceipt.jsp"/>
+        </action>
+        <action path="/surrenderReceipt" type="com.blac.lipas.action.BenefitsAction" name="benefitsForm" scope="request" parameter="surrenderReceipt" validate="false">
+            <forward name="surrenderReceipt" path="/WEB-INF/jsp/benefits/surrenderReceipt.jsp"/>
+        </action>
+
+        <action path="/maturityDueList" type="com.blac.lipas.action.BenefitsAction" name="benefitsForm" scope="request" parameter="maturityList" validate="false">
+            <forward name="maturityList" path="/WEB-INF/jsp/benefits/maturityDueList.jsp"/>
+        </action>
+        <action path="/maturityCalculation" type="com.blac.lipas.action.BenefitsAction" name="benefitsForm" scope="request" parameter="maturityCalc" validate="false">
+            <forward name="maturityCalc" path="/WEB-INF/jsp/benefits/maturityCalculation.jsp"/>
+        </action>
+        <action path="/maturityApproval" type="com.blac.lipas.action.BenefitsAction" name="benefitsForm" scope="request" parameter="maturityApproval" validate="false">
+            <forward name="maturityApproval" path="/WEB-INF/jsp/benefits/maturityApproval.jsp"/>
+        </action>
+        <action path="/maturitySettlement" type="com.blac.lipas.action.BenefitsAction" name="benefitsForm" scope="request" parameter="maturitySettlement" validate="false">
+            <forward name="maturitySettlement" path="/WEB-INF/jsp/benefits/maturitySettlement.jsp"/>
+            <forward name="maturityDischarge" path="/WEB-INF/jsp/benefits/maturityDischarge.jsp"/>
+        </action>
+        <action path="/maturityDischarge" type="com.blac.lipas.action.BenefitsAction" name="benefitsForm" scope="request" parameter="maturityDischarge" validate="false">
+            <forward name="maturityDischarge" path="/WEB-INF/jsp/benefits/maturityDischarge.jsp"/>
+        </action>
+
+        <!-- 5.10 Death Claims -->
+        <action path="/deathClaimIntimation" type="com.blac.lipas.action.ClaimAction" name="claimForm" scope="request" parameter="intimation" validate="false">
+            <forward name="intimation" path="/WEB-INF/jsp/claims/deathClaimIntimation.jsp"/>
+            <forward name="documents" path="/WEB-INF/jsp/claims/deathClaimDocuments.jsp"/>
+        </action>
+        <action path="/deathClaimSearch" type="com.blac.lipas.action.ClaimAction" name="claimForm" scope="request" parameter="search" validate="false">
+            <forward name="search" path="/WEB-INF/jsp/claims/deathClaimSearch.jsp"/>
+        </action>
+        <action path="/deathClaimDocuments" type="com.blac.lipas.action.ClaimAction" name="claimForm" scope="request" parameter="documents" validate="false">
+            <forward name="documents" path="/WEB-INF/jsp/claims/deathClaimDocuments.jsp"/>
+        </action>
+        <action path="/deathClaimAssessment" type="com.blac.lipas.action.ClaimAction" name="claimForm" scope="request" parameter="assessment" validate="false">
+            <forward name="assessment" path="/WEB-INF/jsp/claims/deathClaimAssessment.jsp"/>
+        </action>
+        <action path="/deathClaimApproval" type="com.blac.lipas.action.ClaimAction" name="claimForm" scope="request" parameter="approval" validate="false">
+            <forward name="approval" path="/WEB-INF/jsp/claims/deathClaimApproval.jsp"/>
+        </action>
+        <action path="/deathClaimSettlement" type="com.blac.lipas.action.ClaimAction" name="claimForm" scope="request" parameter="settlement" validate="false">
+            <forward name="settlement" path="/WEB-INF/jsp/claims/deathClaimSettlement.jsp"/>
+            <forward name="history" path="/WEB-INF/jsp/claims/claimHistory.jsp"/>
+        </action>
+        <action path="/claimHistory" type="com.blac.lipas.action.ClaimAction" name="claimForm" scope="request" parameter="history" validate="false">
+            <forward name="history" path="/WEB-INF/jsp/claims/claimHistory.jsp"/>
+        </action>
+
+        <!-- 5.11 Reports -->
+        <action path="/dailyPremiumCollectionReport" type="com.blac.lipas.action.ReportAction" name="reportForm" scope="request" parameter="dailyCollection" validate="false">
+            <forward name="dailyCollection" path="/WEB-INF/jsp/reports/dailyPremiumCollectionReport.jsp"/>
+        </action>
+        <action path="/premiumArrearsReport" type="com.blac.lipas.action.ReportAction" name="reportForm" scope="request" parameter="arrears" validate="false">
+            <forward name="arrears" path="/WEB-INF/jsp/reports/premiumArrearsReport.jsp"/>
+        </action>
+        <action path="/lapsedPoliciesReport" type="com.blac.lipas.action.ReportAction" name="reportForm" scope="request" parameter="lapsed" validate="false">
+            <forward name="lapsed" path="/WEB-INF/jsp/reports/lapsedPoliciesReport.jsp"/>
+        </action>
+        <action path="/revivalReport" type="com.blac.lipas.action.ReportAction" name="reportForm" scope="request" parameter="revival" validate="false">
+            <forward name="revival" path="/WEB-INF/jsp/reports/revivalReport.jsp"/>
+        </action>
+        <action path="/maturityDueReport" type="com.blac.lipas.action.ReportAction" name="reportForm" scope="request" parameter="maturityDue" validate="false">
+            <forward name="maturityDue" path="/WEB-INF/jsp/reports/maturityDueReport.jsp"/>
+        </action>
+        <action path="/claimsPendingReport" type="com.blac.lipas.action.ReportAction" name="reportForm" scope="request" parameter="claimsPending" validate="false">
+            <forward name="claimsPending" path="/WEB-INF/jsp/reports/claimsPendingReport.jsp"/>
+        </action>
+        <action path="/surrenderReport" type="com.blac.lipas.action.ReportAction" name="reportForm" scope="request" parameter="surrender" validate="false">
+            <forward name="surrender" path="/WEB-INF/jsp/reports/surrenderReport.jsp"/>
+        </action>
+        <action path="/policyPortfolioReport" type="com.blac.lipas.action.ReportAction" name="reportForm" scope="request" parameter="portfolio" validate="false">
+            <forward name="portfolio" path="/WEB-INF/jsp/reports/policyPortfolioReport.jsp"/>
+        </action>
+        <action path="/branchProductionReport" type="com.blac.lipas.action.ReportAction" name="reportForm" scope="request" parameter="branchProduction" validate="false">
+            <forward name="branchProduction" path="/WEB-INF/jsp/reports/branchProductionReport.jsp"/>
+        </action>
+        <action path="/userAuditReport" type="com.blac.lipas.action.ReportAction" name="reportForm" scope="request" parameter="userAudit" validate="false">
+            <forward name="userAudit" path="/WEB-INF/jsp/reports/userAuditReport.jsp"/>
+        </action>
+
+        <!-- 5.12 Administration -->
+        <action path="/userMaintenance" type="com.blac.lipas.action.AdminAction" name="adminForm" scope="request" parameter="users" validate="false">
+            <forward name="users" path="/WEB-INF/jsp/admin/userMaintenance.jsp"/>
+        </action>
+        <action path="/roleMaintenance" type="com.blac.lipas.action.AdminAction" name="adminForm" scope="request" parameter="roles" validate="false">
+            <forward name="roles" path="/WEB-INF/jsp/admin/roleMaintenance.jsp"/>
+        </action>
+        <action path="/branchMaintenance" type="com.blac.lipas.action.AdminAction" name="adminForm" scope="request" parameter="branches" validate="false">
+            <forward name="branches" path="/WEB-INF/jsp/admin/branchMaintenance.jsp"/>
+        </action>
+        <action path="/productMaintenance" type="com.blac.lipas.action.AdminAction" name="adminForm" scope="request" parameter="products" validate="false">
+            <forward name="products" path="/WEB-INF/jsp/admin/productMaintenance.jsp"/>
+        </action>
+        <action path="/premiumRateMaintenance" type="com.blac.lipas.action.AdminAction" name="adminForm" scope="request" parameter="rates" validate="false">
+            <forward name="rates" path="/WEB-INF/jsp/admin/premiumRateMaintenance.jsp"/>
+        </action>
+        <action path="/businessParameterMaintenance" type="com.blac.lipas.action.AdminAction" name="adminForm" scope="request" parameter="params" validate="false">
+            <forward name="params" path="/WEB-INF/jsp/admin/businessParameterMaintenance.jsp"/>
+        </action>
+        <action path="/auditLog" type="com.blac.lipas.action.AdminAction" name="adminForm" scope="request" parameter="auditLog" validate="false">
+            <forward name="auditLog" path="/WEB-INF/jsp/admin/auditLog.jsp"/>
+        </action>
+        <action path="/batchConsole" type="com.blac.lipas.action.AdminAction" name="adminForm" scope="request" parameter="batchConsole" validate="false">
+            <forward name="batchConsole" path="/WEB-INF/jsp/admin/batchConsole.jsp"/>
+        </action>
+    </action-mappings>
+
+    <message-resources parameter="com.blac.lipas.ApplicationResources"/>
+</struts-config>

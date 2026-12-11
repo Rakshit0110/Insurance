@@ -1,0 +1,10 @@
+# LIPAS Database Connection Configuration (Oracle 19c)
+# Copy this file to database.properties (on classpath or set -Dlipas.db.config=/path/to/database.properties)
+# Alternatively, configure Tomcat JNDI DataSource at java:comp/env/jdbc/LipasDS.
+
+db.jndi.name=
+db.driver=oracle.jdbc.OracleDriver
+db.url=jdbc:oracle:thin:@//localhost:1521/ORCLPDB1
+db.username=LIPAS_APP
+db.password=CHANGE_ME
+db.loginTimeoutSeconds=15
